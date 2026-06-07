@@ -1,0 +1,68 @@
+﻿@page
+@model IndexModel
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "דף הבית";
+}
+
+<div class="home-full-screen-bg d-flex align-items-center" dir="rtl">
+    <div class="container text-center text-white py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-9 col-lg-7">
+                <div class="welcome-card p-5 rounded-5 shadow-lg border border-secondary border-opacity-25 animate__animated animate__fadeInUp">
+                    <div class="mb-4"><span class="display-1">🍔</span></div>
+                    <h1 class="fw-bold display-3 text-warning mb-3 text-shadow">FoodRest Barud</h1>
+                    <p class="fs-4 text-light mb-4 text-shadow-sm">ברוכים הבאים לחוויית הגורמה הדיגיטלית שלכם! הבשר הכי עסיסי, התוספות הכי פריכות והמשלוח המהיר ביותר בעיר – הכול מוכן ומחכה לכם.</p>
+                    <hr class="hr-light my-4 opacity-25">
+
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+                        <a asp-page="/Menu" class="btn btn-warning btn-lg fw-bold px-4 py-3 rounded-pill shadow hover-scale transition">🚀 צפייה בתפריט</a>
+
+                        @if (HttpContext.Session.GetString("Username") == null)
+                        {
+                            <a asp-page="/Account/Login" class="btn btn-outline-light btn-lg fw-bold px-4 py-3 rounded-pill">🔑 כניסה</a>
+                            <a asp-page="/Account/Register" class="btn btn-outline-warning btn-lg fw-bold px-4 py-3 rounded-pill">📝 הרשמה</a>
+                        }
+                        else
+                        {
+                            <span class="text-white fs-4 align-self-center">שלום, @HttpContext.Session.GetString("Username")!</span>
+                            <a asp-page="/Account/Logout" class="btn btn-outline-danger btn-lg fw-bold px-4 py-3 rounded-pill">🚪 התנתק</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .home-full-screen-bg {
+        background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=1920') no-repeat center center fixed;
+        background-size: cover;
+        width: 100%;
+        min-height: calc(100vh - 56px);
+        margin: 0;
+        padding: 0;
+    }
+
+    .welcome-card {
+        background: rgba(33, 37, 41, 0.85);
+        backdrop-filter: blur(10px);
+    }
+
+    .text-shadow {
+        text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .text-shadow-sm {
+        text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .hover-scale {
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+</style>

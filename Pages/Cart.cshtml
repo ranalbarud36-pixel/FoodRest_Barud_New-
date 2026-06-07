@@ -1,0 +1,78 @@
+﻿@page
+@model FoodRest_Barud_New.Pages.CartModel
+@{
+    ViewData["Title"] = "עגלת הקניות שלי";
+}
+
+<div class="cart-full-screen-bg animate-fade-in" dir="rtl">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold display-4 text-warning bg-dark d-inline-block px-4 py-2 rounded-3 shadow">העגלה שלך 🛒</h1>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+        {
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-8">
+                    <div class="alert alert-success border-0 shadow-lg text-center p-4 rounded-4">
+                        <h3 class="fw-bold mb-3">🎉 ההזמנה בוצעה בהצלחה! 🎉</h3>
+                        <p class="fs-5 mb-3 text-dark">@Model.SuccessMessage</p>
+                        <a asp-page="/Menu" class="btn btn-dark fw-bold rounded-pill px-4">רוצה להזמין עוד משהו? 😋</a>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow-lg border-0 rounded-4 overflow-hidden bg-white">
+                        <div class="card-body p-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-4 text-center">
+                                    <img src="@Model.ChosenItem.ImageUrl"
+                                         class="img-fluid rounded-3 shadow-sm object-fit-cover"
+                                         alt="@Model.ChosenItem.Name"
+                                         style="height: 200px; width: 100%;">
+                                </div>
+                                <div class="col-md-8">
+                                    <h2 class="fw-bold text-dark">@Model.ChosenItem.Name</h2>
+                                    <p class="text-muted">קוד מוצר: #@Model.ChosenItem.ID</p>
+                                    <p class="text-secondary small">@Model.ChosenItem.Description</p>
+                                    <h3 class="text-success fw-bold mb-4">מחיר יחידה: ₪@Model.ChosenItem.Price</h3>
+
+                                    <form method="post" asp-route-foodId="@Model.ChosenItem.ID">
+                                        <div class="mb-3 w-50">
+                                            <label class="form-label fw-bold text-dark">בחר כמות:</label>
+                                            <input type="number" asp-for="Quantity" class="form-control text-center fw-bold text-dark" min="1" max="10">
+                                        </div>
+
+                                        <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                                            <a asp-page="/Menu" class="btn btn-outline-secondary rounded-pill px-4">חזרה לתפריט ↩️</a>
+                                            <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 fw-bold shadow">שדרג להזמנה ותשלום 💳</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* פריסה מלאה מקצה לקצה גם לעגלה */
+    .cart-full-screen-bg {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1920') no-repeat center center fixed;
+        background-size: cover;
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
+        min-height: 100vh;
+    }
+</style>

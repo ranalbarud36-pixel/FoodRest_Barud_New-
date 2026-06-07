@@ -1,0 +1,113 @@
+﻿@page
+@model FoodRest_Barud_New.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "הרשמה";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>הרשמה - EasyOrder</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .auth-bg {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-check-inline {
+            margin-left: 15px;
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-bg">
+        <div class="auth-card">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">יצירת חשבון חדש</h2>
+                <p class="text-muted">מלאו פרטים כדי להתחיל להזמין</p>
+            </div>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">שם מלא</label>
+                    <input asp-for="Input.FullName" class="form-control form-control-lg" placeholder="לדוגמה: ישראל ישראלי" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">שם משתמש באפליקציה</label>
+                    <input asp-for="Input.Username" class="form-control form-control-lg" placeholder="לדוגמה: israel123" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">כתובת אימייל</label>
+                    <input asp-for="Input.Email" class="form-control form-control-lg" placeholder="name@example.com" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">מספר טלפון</label>
+                    <input asp-for="Input.Phone" class="form-control form-control-lg" placeholder="לדוגמה: 0501234567" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold d-block">מין</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="Input.Gender" value="זכר" id="genderMale" checked>
+                        <label class="form-check-label me-2" for="genderMale">זכר</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="Input.Gender" value="נקבה" id="genderFemale">
+                        <label class="form-check-label me-2" for="genderFemale">נקבה</label>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">סיסמה</label>
+                    <div class="input-group">
+                        <input asp-for="Input.Password" class="form-control form-control-lg" placeholder="******" type="password" id="passwordField" />
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100 btn-lg fw-bold mb-3">הירשם עכשיו</button>
+            </form>
+            <div class="text-center border-top pt-3">
+                <p class="mb-0">כבר רשומים? <a href="/Account/Login" class="text-decoration-none fw-bold text-primary">התחברו כאן</a></p>
+                <a href="/Index" class="small text-muted mt-2 d-inline-block">חזרה לדף הבית</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function () {
+            const password = document.getElementById('passwordField');
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.textContent = (type === 'password') ? '👁️' : '🙈';
+        });
+    </script>
+</body>
+</html>

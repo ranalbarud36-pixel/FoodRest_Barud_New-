@@ -1,0 +1,83 @@
+﻿@page
+@model FoodRest_Barud_New.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "התחברות";
+    Layout = null; // דף נקי, ללא תפריט ניווט
+}
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>התחברות - EasyOrder</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            /* אותו רקע המבורגר עם פילטר כהה */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .auth-bg {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px; /* מעט יותר צר מההרשמה כי יש פחות שדות */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-bg">
+        <div class="auth-card">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">ברוכים השבים!</h2>
+                <p class="text-muted">התחברו כדי להמשיך בהזמנה</p>
+            </div>
+
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">שם משתמש</label>
+                    <input asp-for="Input.Username" class="form-control form-control-lg" placeholder="הזינו שם משתמש" />
+                    <span asp-validation-for="Input.Username" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">סיסמה</label>
+                    <input asp-for="Input.Password" class="form-control form-control-lg" placeholder="******" type="password" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100 btn-lg fw-bold mb-3">התחברות</button>
+            </form>
+
+            <div class="text-center border-top pt-3">
+                <p class="mb-0">עדיין לא רשומים? <a href="/Account/Register" class="text-decoration-none fw-bold text-primary">פתחו חשבון כאן</a></p>
+                <a href="/Index" class="small text-muted mt-2 d-inline-block">חזרה לדף הבית</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
